@@ -26,15 +26,6 @@ export default async function Card(props: Props) {
   const p = await employee(props);
   const url = site.url + asset("/cards/" + p.slug + "/");
   const phone = p.phone.replaceAll(" ", "");
-  const escapeValue = (value: string) => value.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
-  const vcard = [
-    "BEGIN:VCARD", "VERSION:3.0", "N:" + escapeValue(p.last) + ";" + escapeValue(p.first) + ";;;",
-    "FN:" + escapeValue(p.name), "ORG:" + site.name, "TITLE:" + escapeValue(p.role),
-    "TEL;TYPE=CELL:" + phone, "EMAIL;TYPE=WORK:" + p.email,
-    "ADR;TYPE=WORK:;;;" + escapeValue(p.city) + ";;;" + escapeValue(p.country),
-    "URL:" + url, "END:VCARD", ""
-  ].join("\r\n");
-
   return <html lang="en"><body style={{ fontFamily: "system-ui, sans-serif" }}>
     <main className="grid min-h-dvh place-items-center bg-brand-50 px-3 py-5 text-brand-900">
       <article className="w-full max-w-[430px] overflow-hidden rounded-3xl bg-white shadow-xl shadow-brand-900/10">
@@ -52,7 +43,7 @@ export default async function Card(props: Props) {
           </div>
         </section>
         <div className="px-5 sm:px-7 py-5">
-          <a download={p.slug + ".vcf"} href={"data:text/vcard;charset=utf-8," + encodeURIComponent(vcard)}
+          <a href={asset("/cards/" + p.slug + "/contact.vcf")}
             className="block rounded-xl bg-brand-500 hover:bg-brand-700 text-white text-center py-3 font-semibold">Save contact</a>
           {[
             ["Mobile", p.phone, "tel:" + phone],
