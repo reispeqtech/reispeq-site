@@ -19,7 +19,15 @@ async function employee({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const p = await employee(props);
-  return { title: p.name + " | Reispeq", description: p.role + " at Reispeq", robots: "noindex, nofollow" };
+  const launcher = asset("/cards/" + p.slug + "/launcher/");
+  return {
+    title: p.name + " | Reispeq",
+    description: p.role + " at Reispeq",
+    robots: "noindex, nofollow",
+    appleWebApp: { capable: true, title: p.first },
+    manifest: launcher + "card.webmanifest",
+    icons: { apple: [{ url: launcher + "portrait-180.png", sizes: "180x180", type: "image/png" }] },
+  };
 }
 
 export default async function Card(props: Props) {
