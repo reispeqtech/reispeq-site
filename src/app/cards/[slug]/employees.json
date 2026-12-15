@@ -8,5 +8,20 @@
     "phone": "+968 9921 1384",
     "city": "Muscat",
     "country": "Oman"
+  },
+  {
+    "slug": "miguel",
+    "first": "Miguel",
+    "last": "Bradshaw",
+    "role": "Founder and CEO",
+    "email": "miguelbradshaw@reispeq.com",
+    "phone": "+968 9400 6864"
+  },
+  {
+    "slug": "nazma",
+    "first": "Nazma",
+    "last": "Hashmi",
+    "role": "Founder & HR Director",
+    "email": "Nazmahashmi@reispeq.com"
   }
 ]

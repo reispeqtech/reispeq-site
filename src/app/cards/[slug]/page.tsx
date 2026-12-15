@@ -33,7 +33,7 @@ export async function generateMetadata(props: Props) {
 export default async function Card(props: Props) {
   const p = await employee(props);
   const url = site.url + asset("/cards/" + p.slug + "/");
-  const phone = p.phone.replaceAll(" ", "");
+  const phone = p.phone?.replaceAll(" ", "");
   return <html lang="en"><body style={{ fontFamily: "system-ui, sans-serif" }}>
     <main className="grid min-h-dvh place-items-center bg-brand-50 px-3 py-5 text-brand-900">
       <article className="w-full max-w-[430px] overflow-hidden rounded-3xl bg-white shadow-xl shadow-brand-900/10">
@@ -47,14 +47,14 @@ export default async function Card(props: Props) {
           <div>
             <h1 className="text-[clamp(21px,5.6vw,25px)] leading-tight font-bold tracking-tight">{p.name}</h1>
             <p className="mt-1 font-medium">{p.role}</p>
-            <p className="mt-2 text-sm text-brand-100">{p.city}, {p.country}</p>
+            {p.city && p.country && <p className="mt-2 text-sm text-brand-100">{p.city}, {p.country}</p>}
           </div>
         </section>
         <div className="px-5 sm:px-7 py-5">
           <a href={asset("/cards/" + p.slug + "/contact.vcf")}
             className="block rounded-xl bg-brand-500 hover:bg-brand-700 text-white text-center py-3 font-semibold">Save contact</a>
           {[
-            ["Mobile", p.phone, "tel:" + phone],
+            ...(phone ? [["Mobile", p.phone, "tel:" + phone]] : []),
             ["Email", p.email, "mailto:" + p.email],
             ["Website", site.domain, site.url]
           ].map(([label, value, href]) => (

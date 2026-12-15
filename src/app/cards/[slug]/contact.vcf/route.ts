@@ -12,13 +12,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!person) return new Response(null, { status: 404 });
   const p = { ...person, name: person.first + " " + person.last };
   const url = site.url + asset("/cards/" + p.slug + "/");
-  const phone = p.phone.replaceAll(" ", "");
+  const phone = p.phone?.replaceAll(" ", "");
   const escapeValue = (value: string) => value.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
   const vcard = [
     "BEGIN:VCARD", "VERSION:3.0", "N:" + escapeValue(p.last) + ";" + escapeValue(p.first) + ";;;",
     "FN:" + escapeValue(p.name), "ORG:" + site.name, "TITLE:" + escapeValue(p.role),
-    "TEL;TYPE=CELL:" + phone, "EMAIL;TYPE=WORK:" + p.email,
-    "ADR;TYPE=WORK:;;;" + escapeValue(p.city) + ";;;" + escapeValue(p.country),
+    ...(phone ? ["TEL;TYPE=CELL:" + phone] : []),
+    "EMAIL;TYPE=WORK:" + p.email,
+    ...(p.city && p.country ? ["ADR;TYPE=WORK:;;;" + escapeValue(p.city) + ";;;" + escapeValue(p.country)] : []),
     "URL:" + url, "END:VCARD", ""
   ].join("\r\n");
 
